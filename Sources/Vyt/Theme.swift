@@ -99,18 +99,25 @@ extension View {
 }
 
 /// Whether glass is in use: the setting, unless Reduce Transparency is on.
-// Not private: a private stored property makes a struct's memberwise init private on older compilers (Xcode 26.0).
 struct GlassEnabled: DynamicProperty {
     @AppStorage(Pref.liquidGlass) private var setting = true
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     var on: Bool { setting && !reduceTransparency }
 }
 
-private struct GlassSurface<S: Shape>: ViewModifier {
+/// Internal, with its own init: Xcode 26.0's compiler made the synthesized init of a private struct
+/// inaccessible to the `glass(in:)` extension beside it, and the release build failed.
+struct GlassSurface<S: Shape>: ViewModifier {
     let shape: S
     let interactive: Bool
     let tint: Color?
     var glass = GlassEnabled()
+
+    init(shape: S, interactive: Bool, tint: Color?) {
+        self.shape = shape
+        self.interactive = interactive
+        self.tint = tint
+    }
 
     func body(content: Content) -> some View {
         if #available(macOS 26, *), glass.on {
