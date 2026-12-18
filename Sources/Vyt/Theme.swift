@@ -99,7 +99,8 @@ extension View {
 }
 
 /// Whether glass is in use: the setting, unless Reduce Transparency is on.
-private struct GlassEnabled: DynamicProperty {
+// Not private: a private stored property makes a struct's memberwise init private on older compilers (Xcode 26.0).
+struct GlassEnabled: DynamicProperty {
     @AppStorage(Pref.liquidGlass) private var setting = true
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     var on: Bool { setting && !reduceTransparency }
@@ -109,7 +110,7 @@ private struct GlassSurface<S: Shape>: ViewModifier {
     let shape: S
     let interactive: Bool
     let tint: Color?
-    private var glass = GlassEnabled()
+    var glass = GlassEnabled()
 
     func body(content: Content) -> some View {
         if #available(macOS 26, *), glass.on {
@@ -125,7 +126,7 @@ private struct GlassSurface<S: Shape>: ViewModifier {
 
 /// Frosted glass behind the top bar, clear at its bottom edge so the page fades in under it, not cut off.
 private struct TopBarGlass: View {
-    private var glass = GlassEnabled()
+    var glass = GlassEnabled()
 
     var body: some View {
         Rectangle()
@@ -145,7 +146,7 @@ private struct TopBarGlass: View {
 }
 
 private struct PageBackground: ViewModifier {
-    private var glass = GlassEnabled()
+    var glass = GlassEnabled()
 
     func body(content: Content) -> some View {
         // Fills the column: a page narrower than it would otherwise leave a band of a different tint.
@@ -157,7 +158,7 @@ private struct PageBackground: ViewModifier {
 
 /// The main window's backdrop: the desktop behind it, blurred, under the pages' tint; solid with glass off.
 struct WindowGlass: ViewModifier {
-    private var glass = GlassEnabled()
+    var glass = GlassEnabled()
 
     func body(content: Content) -> some View {
         if #available(macOS 26, *) {
