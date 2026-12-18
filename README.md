@@ -121,6 +121,9 @@ script then picks up. The release page's text comes from [RELEASE.md](RELEASE.md
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
+If a run fails after the tag is pushed, fix the cause, push the fix to `main`, then release the same tag
+again from **Actions → Release → Run workflow**.
+
 ## Legal
 
 **Research and learning only.** Vyt is provided for personal, educational and research use: to study
