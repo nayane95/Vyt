@@ -82,6 +82,15 @@ private struct WatchingSettings: View {
                 }
                 .disabled(!autoplay)
             }
+            Section("Watched videos") {
+                LabeledContent {
+                    Button("Clear") { model.watchProgress.clear() }
+                        .disabled(model.watchProgress.fractions.isEmpty)
+                } label: {
+                    Text("Progress kept on this Mac")
+                    Text("The red bar on a video, and where it picks up again.")
+                }
+            }
             Section("Player") {
                 Picker("Quality", selection: $model.quality) {
                     Text("Auto").tag(Int?.none)

@@ -200,6 +200,7 @@ struct ItemCard: View {
 struct Thumbnail: View {
     let item: Item
     var cornerRadius: CGFloat = 12
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         AsyncImage(url: item.thumbnail) { image in
@@ -208,6 +209,17 @@ struct Thumbnail: View {
             Rectangle().fill(Theme.surface)
         }
         .aspectRatio(16 / 9, contentMode: .fit)
+        .overlay(alignment: .bottom) {
+            if item.kind == .video, !item.isLive, let watched = model.watched(item), watched > 0 {
+                Rectangle().fill(.white.opacity(0.3))
+                    .overlay {
+                        Rectangle().fill(Theme.live).scaleEffect(x: watched, anchor: .leading)
+                    }
+                    .frame(height: 4)
+                    .accessibilityElement()
+                    .accessibilityLabel("\(Int((watched * 100).rounded()))% watched")
+            }
+        }
         .clipShape(.rect(cornerRadius: cornerRadius))
         .overlay(alignment: .bottomTrailing) {
             if !item.badge.isEmpty {

@@ -9,6 +9,7 @@ final class AppModel {
     let client = Client()
     let downloads = Downloads()
     let shortcuts = ShortcutStore()
+    let watchProgress = WatchProgress()
 
     // MARK: Navigation (here, so menu commands and shortcuts can drive it)
 
@@ -91,6 +92,8 @@ final class AppModel {
     /// NaN until the stream says; infinite when live.
     private(set) var duration: Double = .nan
     private(set) var isPlaying = false
+    /// Where the last recorded progress was: every 5 seconds is enough for the thumbnails' bars.
+    @ObservationIgnored private var recordedTime: Double = 0
     @ObservationIgnored private var timeObserver: (player: AVPlayer, token: Any)?
     /// Picture in Picture, run from the watch page's video layer.
     @ObservationIgnored var pictureInPicture: AVPictureInPictureController?
@@ -165,8 +168,13 @@ final class AppModel {
             } else {
                 url = try await client.streamURL(item.id)
             }
-            guard nowPlaying?.id == item.id else { return }
             let asset = AVURLAsset(url: url)
+            var resume: Double?
+            if !item.isLive, let watched = watched(item) {
+                let duration = try? await asset.load(.duration).seconds
+                resume = WatchProgress.resumePoint(watched, of: duration ?? .nan)
+            }
+            guard !Task.isCancelled, nowPlaying?.id == item.id else { return }
             let player = AVPlayer(playerItem: AVPlayerItem(asset: asset))
             player.volume = volume
             player.isMuted = isMuted
@@ -175,12 +183,16 @@ final class AppModel {
             qualities = []
             applyQuality()
             observeClock(of: player)
+            if let resume { seek(to: resume) }
             Task { await loadQualities(of: asset, for: item.id) }
             if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
             endObserver = NotificationCenter.default.addObserver(
                 forName: AVPlayerItem.didPlayToEndTimeNotification, object: player.currentItem, queue: .main
             ) { [weak self] _ in
-                Task { @MainActor in self?.finishedID = item.id }
+                Task { @MainActor in
+                    self?.watchProgress.record(item.id, at: 1, of: 1)
+                    self?.finishedID = item.id
+                }
             }
             player.play()
         } catch {
@@ -193,6 +205,9 @@ final class AppModel {
         guard nowPlaying?.id == item.id, !miniPlayerOpen, !isPictureInPictureActive else { return }
         player?.pause()
     }
+
+    /// How much of `item` was watched: here if it played here, else what the service says.
+    func watched(_ item: Item) -> Double? { watchProgress.fractions[item.id] ?? item.watched }
 
     // MARK: Shortcuts
 
@@ -302,6 +317,7 @@ final class AppModel {
     private func observeClock(of player: AVPlayer) {
         if let timeObserver { timeObserver.player.removeTimeObserver(timeObserver.token) }
         currentTime = 0
+        recordedTime = 0
         duration = .nan
         let token = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600),
                                                    queue: .main) { [weak self] _ in
@@ -315,6 +331,10 @@ final class AppModel {
         currentTime = player.currentTime().seconds.isFinite ? player.currentTime().seconds : 0
         duration = player.currentItem?.duration.seconds ?? .nan
         isPlaying = player.timeControlStatus != .paused
+        if let nowPlaying, !nowPlaying.isLive, abs(currentTime - recordedTime) >= 5 {
+            recordedTime = currentTime
+            watchProgress.record(nowPlaying.id, at: currentTime, of: duration)
+        }
         let size = player.currentItem?.presentationSize ?? .zero
         playingHeight = size == .zero ? nil : Int(min(size.width, size.height))
     }

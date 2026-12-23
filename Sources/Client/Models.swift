@@ -16,9 +16,12 @@ public struct Item: Identifiable, Hashable, Sendable, Codable {
     public var thumbnail: URL?
     public var avatar: URL?
     public var channelID: String?
+    /// How much of it the signed-in account has watched, 0...1; nil when the service doesn't say.
+    public var watched: Double?
 
     public init(kind: Kind, id: String, title: String, channel: String = "", detail: String = "",
-                badge: String = "", thumbnail: URL? = nil, avatar: URL? = nil, channelID: String? = nil) {
+                badge: String = "", thumbnail: URL? = nil, avatar: URL? = nil, channelID: String? = nil,
+                watched: Double? = nil) {
         self.kind = kind
         self.id = id
         self.title = title
@@ -28,6 +31,7 @@ public struct Item: Identifiable, Hashable, Sendable, Codable {
         self.thumbnail = thumbnail
         self.avatar = avatar
         self.channelID = channelID
+        self.watched = watched
     }
 
     public var isLive: Bool { kind == .video && badge == "LIVE" }

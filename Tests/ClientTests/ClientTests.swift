@@ -21,6 +21,19 @@ func fixture(_ name: String) throws -> [String: Any] {
     #expect(Parse.nextToken(in: json) != nil)
 }
 
+@Test func watchedShareFromBothKindsOfCard() throws {
+    #expect(Parse.items(in: try fixture("search")).compactMap(\.watched) == [0.18])
+    let card: [String: Any] = ["contentId": "x", "contentType": "LOCKUP_CONTENT_TYPE_VIDEO", "contentImage": [
+        "thumbnailViewModel": ["overlays": [["thumbnailBottomOverlayViewModel": ["progressBar": [
+            "thumbnailOverlayProgressBarViewModel": ["startPercent": 40]]]]]]]]
+    #expect(Parse.lockup(card)?.watched == 0.4)
+}
+
+@Test func upNextCardsSayWhenTheyWereUploaded() throws {
+    let related = Parse.watchPage(try fixture("next")).related.filter { $0.kind == .video && !$0.isLive }
+    #expect(related.first?.detail == "210M • 17y ago")
+}
+
 @Test func playlistReadsLockupsAndTheTokenBesideThem() throws {
     let json = try fixture("playlist")
     let items = Parse.items(in: json)

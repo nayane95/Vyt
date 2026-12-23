@@ -101,7 +101,9 @@ enum Parse {
                     avatar: lastURL(dig(r, "channelThumbnailSupportedRenderers", "channelThumbnailWithLinkRenderer",
                                         "thumbnail", "thumbnails")),
                     channelID: first("browseId", in: r["ownerText"] ?? r["longBylineText"] ?? r["shortBylineText"] ?? [:])
-                        as? String)
+                        as? String,
+                    watched: watched(dig(first("thumbnailOverlayResumePlaybackRenderer", in: r["thumbnailOverlays"] ?? []),
+                                         "percentDurationWatched")))
     }
 
     static func playlist(_ r: [String: Any]) -> Item? {
@@ -135,7 +137,15 @@ enum Parse {
                     badge: badge as? String ?? "",
                     thumbnail: lastURL(dig(image, "image", "sources")),
                     avatar: lastURL(dig(first("avatarViewModel", in: dig(meta, "image") ?? [:]), "image", "sources")),
-                    channelID: first("browseId", in: dig(meta, "metadata") ?? [:]) as? String)
+                    channelID: first("browseId", in: dig(meta, "metadata") ?? [:]) as? String,
+                    watched: watched(dig(first("thumbnailOverlayProgressBarViewModel", in: r["contentImage"] ?? [:]),
+                                         "startPercent")))
+    }
+
+    /// A thumbnail's red bar, 0 to 100, as a fraction; nil for an empty one.
+    static func watched(_ percent: Any?) -> Double? {
+        guard let percent = percent as? Int, percent > 0 else { return nil }
+        return min(Double(percent) / 100, 1)
     }
 
     // MARK: Watch page

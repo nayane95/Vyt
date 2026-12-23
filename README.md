@@ -34,6 +34,7 @@ author.
   comments, likes and subscribing.
 - **Your way:** settings to show or hide the Up Next column, comments, hero banners, player buttons and
   sidebar sections; every shortcut can be changed; Liquid Glass can be turned off.
+- **Watched:** a red bar on each video shows how much you've seen, and it picks up where you left off.
 - **Offline:** save a video to watch later without a connection (see [Legal](#legal)).
 
 ## Requirements
@@ -109,7 +110,8 @@ If you signed in, also delete the `local.vyt` item in **Keychain Access**.
   is kept only in your Mac's Keychain and is sent only to the service it came from. Sign Out deletes it.
 - As you type a search, Vyt asks Google's public suggestion service for completions. You can turn this
   off in **Settings → Search**.
-- Saved videos and settings stay on your Mac.
+- Saved videos, settings and how far you watched each video stay on your Mac. Clear the last in
+  **Settings → Watching**.
 
 ## Releasing
 

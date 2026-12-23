@@ -508,7 +508,8 @@ struct UpNextOverlay: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .frame(maxWidth: 460)
-                Text(next.channel).font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                Text([next.channel, next.detail].filter { !$0.isEmpty }.joined(separator: " · "))
+                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
                 Button("Cancel", action: cancel).buttonStyle(PillButtonStyle(kind: .quiet))
             }
             .foregroundStyle(.white)
