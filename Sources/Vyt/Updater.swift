@@ -77,7 +77,8 @@ final class Updater {
         process.executableURL = URL(filePath: "/bin/sh")
         process.arguments = [script.path(percentEncoded: false)]
         process.environment = ProcessInfo.processInfo.environment.merging([
-            "VYT_DEST": Bundle.main.bundleURL.deletingLastPathComponent().path(percentEncoded: false),
+            // No trailing slash: install.sh finds the running copy by its exact path.
+            "VYT_DEST": (Bundle.main.bundlePath as NSString).deletingLastPathComponent,
         ]) { $1 }
         process.terminationHandler = { [weak self] process in
             // Reached only when the script gave up before quitting this copy.
