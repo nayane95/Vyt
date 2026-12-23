@@ -366,12 +366,9 @@ struct TopBar: View {
                 .disabled(model.path.isEmpty)
                 .help("Back")
             Spacer(minLength: 10)
-            if model.updater.installing {
-                ProgressView().controlSize(.small).help("Updating Vyt").accessibilityLabel("Updating Vyt")
-            } else if let release = model.updater.available {
-                Button("Update") { model.updater.offer() }
-                    .buttonStyle(PillButtonStyle(kind: .filled))
-                    .help("Vyt \(release.version) is available")
+            if let release = model.updater.available {
+                UpdateButton(version: release.version, installing: model.updater.installing) { model.updater.offer() }
+                    .transition(.scale(scale: 0.6, anchor: .trailing).combined(with: .opacity))
             }
             SettingsLink { Label("Settings", systemImage: "gearshape") }
                 .buttonStyle(GlassCircleButtonStyle())
@@ -385,6 +382,64 @@ struct TopBar: View {
         .background {
             Color.clear.contentShape(.rect).gesture(WindowDragGesture()).allowsWindowActivationEvents(true)
         }
+        .animation(.spring(duration: 0.5, bounce: 0.35), value: model.updater.available)
+    }
+}
+
+/// Shown only when there's a newer release: a glass capsule in the account ring's teal and blue, its arrow
+/// dropping now and then. The ring runs round it under the pointer and while the update installs.
+struct UpdateButton: View {
+    let version: String
+    let installing: Bool
+    let action: () -> Void
+    @State private var hovering = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var lit: Bool { hovering || installing }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "arrow.down")
+                    .font(.system(size: 10, weight: .heavy))
+                    .foregroundStyle(.white)
+                    .symbolEffect(.bounce.down, options: .repeat(.periodic(delay: 4)), isActive: !reduceMotion)
+                    .frame(width: 22, height: 22)
+                    .background(Theme.brand, in: .circle)
+                Text(installing ? "Updating…" : "Update").font(.system(size: 13, weight: .semibold))
+                if !installing {
+                    Text(version)
+                        .font(.system(size: 11, weight: .semibold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(Theme.teal)
+                }
+            }
+            .padding(.leading, 7)
+            .padding(.trailing, 14)
+            .frame(height: 36)
+            .foregroundStyle(.white)
+            .fixedSize()
+            .glass(in: Capsule(), interactive: true, tint: Theme.deepBlue.opacity(0.35))
+            .overlay { ring }
+            .shadow(color: Theme.teal.opacity(lit ? 0.6 : 0.2), radius: lit ? 10 : 5)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .allowsHitTesting(!installing)   // not disabled: that would dim it
+        .onHover { hovering = $0 }
+        .animation(.spring(duration: 0.3, bounce: 0.3), value: lit)
+        .help(installing ? "Updating Vyt" : "Vyt \(version) is available")
+        .accessibilityLabel(installing ? "Updating Vyt" : "Update to Vyt \(version)")
+    }
+
+    private var ring: some View {
+        TimelineView(.animation(paused: !lit || reduceMotion)) { timeline in
+            let turn = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2) / 2
+            Capsule().strokeBorder(
+                AngularGradient(colors: [Theme.teal, Theme.deepBlue, Theme.teal], center: .center,
+                                angle: .degrees(turn * 360)),
+                lineWidth: 2)
+        }
+        .allowsHitTesting(false)
     }
 }
 

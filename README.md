@@ -113,9 +113,9 @@ If you signed in, also delete the `local.vyt` item in **Keychain Access**.
 - Vyt has no servers of its own, no analytics and no tracking.
 - Signing in is optional. It happens on Google's own sign-in page, inside the app. The resulting session
   is kept only in your Mac's Keychain and is sent only to the service it came from. Sign Out deletes it.
+- Vyt asks GitHub once a day whether there's a new version. You can turn this off in **Settings → General**.
 - As you type a search, Vyt asks Google's public suggestion service for completions. You can turn this
   off in **Settings → Search**.
-- Vyt asks GitHub once a day whether there's a new version. You can turn this off in **Settings → General**.
 - Saved videos and settings stay on your Mac.
 
 ## Releasing
