@@ -42,7 +42,13 @@ struct ShelvesView: View {
                                        description: Text(error ?? "There was nothing to show."))
             }
         }
-        .task { await load() }
+        // Cleared here, not in load(), which also runs on the way back from a video.
+        .onChange(of: model.reloads) {
+            rows = []
+            loaded = false
+            error = nil
+        }
+        .task(id: model.reloads) { await load() }
     }
 
     /// Every topic at once; rows keep the topics' order.

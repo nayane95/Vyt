@@ -16,7 +16,7 @@ struct AppCommands: Commands {
             ShortcutItems(model: model, actions: [.search])
         }
         CommandMenu("Go") {
-            ShortcutItems(model: model, actions: [.back])
+            ShortcutItems(model: model, actions: [.back, .reload])
             Divider()
             ShortcutItems(model: model, actions: [.goHome, .goSubscriptions, .goWatchLater, .goLiked, .goHistory,
                                                   .goDownloads])

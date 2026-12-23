@@ -99,7 +99,7 @@ enum StartPage: String, CaseIterable, Identifiable {
 
 /// Everything a shortcut can do. The menus list them; Settings › Shortcuts records them.
 enum ShortcutAction: String, CaseIterable, Identifiable, Codable {
-    case search, back
+    case search, back, reload
     case goHome, goSubscriptions, goWatchLater, goLiked, goHistory, goDownloads
     case playPause, seekBack, seekForward, volumeUp, volumeDown, mute, faster, slower
     case fullScreen, pictureInPicture, miniPlayer, download
@@ -110,6 +110,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .search: "Search"
         case .back: "Back"
+        case .reload: "Reload Page"
         case .goHome: "Home"
         case .goSubscriptions: "Subscriptions"
         case .goWatchLater: "Watch Later"
@@ -135,6 +136,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .search: "magnifyingglass"
         case .back: "chevron.left"
+        case .reload: "arrow.clockwise"
         case .goHome: "house"
         case .goSubscriptions: "play.square.stack"
         case .goWatchLater: "clock"
@@ -160,7 +162,8 @@ enum ShortcutAction: String, CaseIterable, Identifiable, Codable {
 
     var group: Group {
         switch self {
-        case .search, .back, .goHome, .goSubscriptions, .goWatchLater, .goLiked, .goHistory, .goDownloads: .navigation
+        case .search, .back, .reload, .goHome, .goSubscriptions, .goWatchLater, .goLiked, .goHistory,
+             .goDownloads: .navigation
         case .playPause, .seekBack, .seekForward, .volumeUp, .volumeDown, .mute, .faster, .slower: .playback
         case .fullScreen, .pictureInPicture, .miniPlayer, .download: .window
         }
@@ -171,6 +174,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .search: Shortcut("k", [.command])
         case .back: Shortcut("[", [.command])
+        case .reload: Shortcut("r", [.command])
         case .goHome: Shortcut("1", [.command])
         case .goSubscriptions: Shortcut("2", [.command])
         case .goWatchLater: Shortcut("3", [.command])
