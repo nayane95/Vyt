@@ -50,7 +50,7 @@ struct FeedView: View {
         .ignoresSafeArea(edges: heroItems.isEmpty ? [] : .top)
         .pageBackground()
         .overlay { emptyState }
-        .task(id: model.isSignedIn) {
+        .task(id: [model.isSignedIn ? 1 : 0, model.reloads]) {
             items = []
             chips = []
             next = nil

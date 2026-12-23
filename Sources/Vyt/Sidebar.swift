@@ -348,8 +348,8 @@ private struct CardRow: View {
     }
 }
 
-/// Above the page: Back (and, with the sidebar hidden, its Show button) at the left; Settings and Account as
-/// glass circles at the right. Its empty middle drags the window, as a title bar would.
+/// Above the page: Back (and, with the sidebar hidden, its Show button) and Reload at the left; Settings and
+/// Account as glass circles at the right. Its empty middle drags the window, as a title bar would.
 struct TopBar: View {
     @Environment(AppModel.self) private var model
 
@@ -365,6 +365,11 @@ struct TopBar: View {
                 .buttonStyle(GlassCircleButtonStyle())
                 .disabled(model.path.isEmpty)
                 .help("Back")
+            if model.canReload {
+                Button("Reload", systemImage: "arrow.clockwise") { model.reload() }
+                    .buttonStyle(GlassCircleButtonStyle())
+                    .help("Reload" + (model.shortcuts.shortcut(for: .reload).map { " (\($0.display))" } ?? ""))
+            }
             Spacer(minLength: 10)
             SettingsLink { Label("Settings", systemImage: "gearshape") }
                 .buttonStyle(GlassCircleButtonStyle())

@@ -19,6 +19,8 @@ final class AppModel {
     }
     var path = NavigationPath()
     var showsSearch = false
+    /// Goes up to make the page load again.
+    private(set) var reloads = 0
     var showsSidebar = true
     private(set) var recentSearches = UserDefaults.standard.stringArray(forKey: Pref.recentSearches) ?? []
 
@@ -203,6 +205,7 @@ final class AppModel {
         switch action {
         case .search: showsSearch.toggle()
         case .back: if !path.isEmpty { path.removeLast() }
+        case .reload: reload()
         case .goHome: destination = .home
         case .goSubscriptions: destination = .subscriptions
         case .goWatchLater: destination = .watchLater
@@ -228,13 +231,23 @@ final class AppModel {
     /// Whether `action` can run now: playback needs a video.
     func canPerform(_ action: ShortcutAction) -> Bool {
         switch action.group {
-        case .navigation: action != .back || !path.isEmpty
+        case .navigation:
+            switch action {
+            case .back: !path.isEmpty
+            case .reload: canReload
+            default: true
+            }
         case .playback: player != nil
         case .window: action == .miniPlayer || player != nil
         }
     }
 
     // MARK: Controls
+
+    /// The sidebar's pages load from the service, all but Downloads. A page opened from one is loaded as it opens.
+    var canReload: Bool { path.isEmpty && destination != .downloads }
+
+    func reload() { reloads += 1 }
 
     func toggleSidebar() {
         withAnimation(.spring(duration: 0.4, bounce: 0.15)) { showsSidebar.toggle() }
