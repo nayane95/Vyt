@@ -322,12 +322,13 @@ struct RelatedCard: View {
             HStack(spacing: 8) {
                 if item.avatar != nil { Avatar(url: item.avatar, size: 22) }
                 Text(item.channel).lineLimit(1)
-                if let views = item.detail.split(separator: "•").first {
-                    Text(views.trimmingCharacters(in: .whitespaces)).lineLimit(1).layoutPriority(-1)
-                }
             }
             .font(.system(size: 12.5))
             .foregroundStyle(Theme.secondary)
+            // "210M • 17y ago": how often it was watched and when it was uploaded.
+            if !item.detail.isEmpty {
+                Text(item.detail).lineLimit(1).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+            }
         }
         .contentShape(.rect)
     }
