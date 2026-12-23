@@ -1,7 +1,6 @@
-# Vyt v0.1.0
+# Vyt v0.2.0
 
-The first release of Vyt, a native macOS video app written in SwiftUI. It's a research and learning
-project inspired by [ytms](https://github.com/kasvith/ytms).
+Player keys, a watched bar with resume, a Reload button, and updates from inside the app.
 
 > Vyt is an independent, unofficial project. It is not affiliated with, endorsed by or connected to
 > YouTube, Google LLC or Alphabet Inc. Please read the [Legal](README.md#legal) section before using it.
@@ -12,7 +11,7 @@ project inspired by [ytms](https://github.com/kasvith/ytms).
 curl -fsSL https://raw.githubusercontent.com/nayane95/Vyt/main/install.sh | sh
 ```
 
-Or download **Vyt-v0.1.0.dmg** below, drag Vyt into Applications, and clear the quarantine flag once:
+Or download **Vyt-v0.2.0.dmg** below, drag Vyt into Applications, and clear the quarantine flag once:
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Vyt.app
@@ -20,30 +19,21 @@ xattr -dr com.apple.quarantine /Applications/Vyt.app
 
 You need macOS 15 or later. One app runs on both Apple silicon and Intel Macs.
 
-## What's in it
+## Updating from v0.1.0
 
-**Watching**
-- Quality picker, from Auto up to 4K where the video offers it
-- Playback speed from 0.25× to 2×, in the player and from the keyboard (⇧⌘. and ⇧⌘,)
-- Picture in Picture, AirPlay, full screen and a floating mini player
-- Autoplay with an Up Next countdown you can cancel
+v0.1.0 can't update itself: run the install command above once. From v0.2.0 on, Vyt shows an **Update**
+button when there's a new release.
 
-**Finding**
-- ⌘K search palette with live suggestions, recent searches and video previews
-- Music, Sports, News, Learning and Fashion & Beauty shelves, with no sign-in needed
+## What's new
 
-**Signed in (optional)**
-- Home, subscriptions, history, Watch Later, liked videos and playlists
-- Comments, likes, subscribing and saving to Watch Later
-
-**Your way**
-- Liquid Glass on macOS 26 and later, which can be turned off; it also follows Reduce Transparency
-- Show or hide the Up Next column, comments, the description, hero banners, player buttons and sidebar
-  sections
-- Every keyboard shortcut can be changed in **Settings → Shortcuts**
-
-**Offline**
-- Save a video to watch without a connection, for content you have the right to save
+- **Player keys:** Space or K to play and pause, ← → or J L to skip 10 seconds, ↑ ↓ for volume, M to mute,
+  F for full screen, I for the mini player, < > for speed, and 0–9 to jump through the video
+- **Watched bar:** a red bar on each video shows how much you've seen, and it picks up where you left off.
+  Progress stays on your Mac; clear it in **Settings → Watching**
+- **Up Next** cards show when each video was uploaded
+- **Reload** button and ⌘R on Home and the other sidebar pages that load from the service
+- **In-app updates:** Vyt checks GitHub at launch and once a day, and installs a new version when you say so.
+  Turn the check off in **Settings → General**, or use **Vyt → Check for Updates…**
 
 ## Known limitations
 
