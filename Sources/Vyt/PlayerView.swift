@@ -95,6 +95,7 @@ struct MiniPlayerView: View {
         .frame(minWidth: 320, minHeight: 180)
         .ignoresSafeArea()
         .navigationTitle(model.nowPlaying?.title ?? "Mini Player")
+        .playerKeys()
         .onAppear { model.miniPlayerOpen = true }
         .onDisappear { model.miniPlayerOpen = false }
     }
@@ -149,6 +150,7 @@ struct PlayerControls: View {
             if case .active = phase { reveal() } else { visible = false }
         }
         .onAppear { reveal() }
+        .onChange(of: model.playerKeyPresses) { reveal() }
     }
 
     private var bar: some View {

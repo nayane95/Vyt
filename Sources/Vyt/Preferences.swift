@@ -246,12 +246,15 @@ struct Shortcut: Codable, Hashable {
         if flags.contains(.option) { modifiers.insert(.option) }
         if flags.contains(.control) { modifiers.insert(.control) }
         if flags.contains(.shift) { modifiers.insert(.shift) }
-        let named: [UInt16: String] = [123: left, 124: right, 126: up, 125: down, 49: space, 36: `return`]
-        let key = named[event.keyCode]
-            ?? event.charactersIgnoringModifiers?.lowercased().first.map(String.init)
-        guard let key, !key.isEmpty else { return .failure(.unsupportedKey) }
+        guard let key = key(of: event) else { return .failure(.unsupportedKey) }
         guard !modifiers.isDisjoint(with: [.command, .option, .control]) else { return .failure(.needsModifier) }
         return .success(Shortcut(key, modifiers))
+    }
+
+    /// The key itself, without ⌘, ⌥ and ⌃ (Shift still makes "," a "<").
+    static func key(of event: NSEvent) -> String? {
+        let named: [UInt16: String] = [123: left, 124: right, 126: up, 125: down, 49: space, 36: `return`]
+        return named[event.keyCode] ?? event.charactersIgnoringModifiers?.lowercased().first.map(String.init)
     }
 
     enum RecordingProblem: Error {

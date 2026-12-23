@@ -19,6 +19,17 @@ import Testing
         #expect(Shortcut("f", [.shift, .command, .control]).display == "⌃⇧⌘F")
     }
 
+    @Test func playerKeys() {
+        #expect(PlayerKey(Shortcut.space) == .action(.playPause))
+        #expect(PlayerKey("j") == .action(.seekBack))
+        #expect(PlayerKey(">") == .action(.faster))
+        #expect(PlayerKey("0") == .jump(0))
+        #expect(PlayerKey("7") == .jump(0.7))
+        #expect(PlayerKey("q") == nil)
+        #expect(PlayerKey(Shortcut.left)?.repeats == true)
+        #expect(PlayerKey(Shortcut.space)?.repeats == false)
+    }
+
     @Test func takingAnotherActionsShortcutClearsItThere() {
         let store = ShortcutStore()
         let homeKeys = ShortcutAction.goHome.defaultShortcut!

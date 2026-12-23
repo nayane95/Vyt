@@ -146,6 +146,11 @@ private struct ShortcutSettings: View {
                     }
                 }
             }
+            Section("While watching") {
+                Text("Space or K plays and pauses, ← → or J L skip 10 seconds, ↑ ↓ change the volume, M mutes, "
+                     + "F is full screen, I opens the mini player, < > change the speed, and 0–9 jump through the video.")
+                    .settingsNote()
+            }
             Section {
                 HStack {
                     Text("Click a shortcut, then press the new keys. Esc cancels, Delete removes it.").settingsNote()

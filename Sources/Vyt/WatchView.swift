@@ -88,6 +88,7 @@ struct WatchView: View {
         }
         .animation(.easeInOut(duration: 0.25), value: showsUpNext)
         .pageBackground()
+        .playerKeys()
         .task(id: item.id) { await model.play(item) }
         .task(id: item.id) { await loadPage() }
         .onChange(of: model.finishedID) { _, finished in
