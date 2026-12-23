@@ -2,42 +2,57 @@
   <img src="Resources/AppIcon.png" width="128" alt="Vyt app icon">
 </p>
 
-<h1 align="center">Vyt</h1>
+<h1 align="center">Vyt — Native YouTube client for macOS</h1>
 
-<p align="center">A native macOS video app written in SwiftUI, built as a research and learning project.</p>
+<p align="center">
+  <a href="https://github.com/nayane95/Vyt/releases/latest">Download for Mac</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="https://github.com/nayane95/Vyt/issues">Report an issue</a>
+</p>
 
----
+Vyt is an unofficial YouTube app for Mac built with Swift and SwiftUI. Press **⌘K** to search,
+keep a video beside your work with Picture in Picture or the floating mini player, or send it
+to a bigger screen with AirPlay.
 
-> **Disclaimer.** Vyt is an independent, unofficial project. It is **not affiliated with, endorsed by,
-> sponsored by, or connected in any way to YouTube, Google LLC, or Alphabet Inc.** "YouTube" and "Google"
-> are trademarks of Google LLC and are named here only to state that there is no relationship. See
-> [Legal](#legal) before using it.
+![Vyt Home on macOS with a featured video, topic filters and a sidebar for subscriptions and playlists](docs/images/vyt-home.png)
 
-## About
+*Both screenshots show Vyt’s native SwiftUI views with fictional video data and generated thumbnails.*
 
-Vyt is a study in building a modern macOS app with SwiftUI: Liquid Glass surfaces, `AVPlayer` playback
-with Picture in Picture and AirPlay, a ⌘K command palette, user-configurable keyboard shortcuts, and a
-Keychain-backed session. It exists to learn and experiment with these, not as a commercial product.
+> Vyt is an independent research and learning project with no affiliation to YouTube or Google.
+> It uses unofficial interfaces that may change or stop working. Read the [account and usage risks](#legal)
+> before signing in.
 
-Vyt was inspired by **[ytms](https://github.com/kasvith/ytms)** by [@kasvith](https://github.com/kasvith),
-a native macOS music app. ytms's code and design notes showed what a native, well-made client can be. Its
-window layout, glass styling and install script were the starting point for Vyt's own. Thank you to its
-author.
+## Find videos with ⌘K
 
-## Features
+Open the search palette to see recent searches, suggestions and video previews. You can browse
+topic shelves without signing in. Sign in to access subscriptions, playlists, Watch Later,
+liked videos and history, or to leave comments.
 
-- **Watching:** quality picker (Auto up to 4K), playback speed from 0.25× to 2×, Picture in Picture,
-  AirPlay, full screen, a floating mini player, and autoplay with an Up Next countdown.
-- **Player keys:** Space or K to play and pause, ← → or J L to skip 10 seconds, ↑ ↓ for volume, M to mute,
-  F for full screen, I for the mini player, < > for speed, and 0–9 to jump through the video.
-- **Finding:** a ⌘K palette with live suggestions, recent searches and video previews. Topic shelves can be
-  browsed without signing in.
-- **Signed in (optional):** home feed, subscriptions, history, Watch Later, liked videos, playlists,
-  comments, likes and subscribing.
-- **Your way:** settings to show or hide the Up Next column, comments, hero banners, player buttons and
-  sidebar sections; every shortcut can be changed; Liquid Glass can be turned off.
-- **Watched:** a red bar on each video shows how much you've seen, and it picks up where you left off.
-- **Offline:** save a video to watch later without a connection (see [Legal](#legal)).
+![Vyt search palette showing suggestions and a video preview for the query alpine](docs/images/vyt-search.png)
+
+## Playback and customization
+
+- **Native playback** uses AVPlayer with full screen, Picture in Picture, AirPlay and a floating mini player.
+- **Video controls** include automatic quality selection, resolutions up to 4K when available,
+  playback speeds from 0.25× to 2× and an Up Next countdown.
+- **Layout settings** let you hide comments, sidebar sections, hero banners and player buttons,
+  or turn off Liquid Glass.
+- **Offline viewing** lets you save videos you have the [right to save](#legal).
+
+### Player shortcuts and resume
+
+The [v0.2.0 notes](RELEASE.md) cover keyboard controls, watched progress and automatic resume.
+Check the [latest release](https://github.com/nayane95/Vyt/releases/latest) for availability in the downloadable app.
+
+| Action | Default keys |
+| --- | --- |
+| Play or pause | Space or K |
+| Skip back or forward 10 seconds | ← / → or J / L |
+| Adjust volume or mute | ↑ / ↓ or M |
+| Toggle full screen or mini player | F or I |
+| Change speed | `<` / `>` |
+| Jump to a percentage of the video | 0–9 |
 
 ## Requirements
 
@@ -48,7 +63,7 @@ author.
 
 ### Terminal (recommended)
 
-Paste this into Terminal:
+Review the [installation script](install.sh) before running it in Terminal.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/nayane95/Vyt/main/install.sh | sh
@@ -62,9 +77,7 @@ command again to update. To install somewhere else, set `VYT_DEST`:
 curl -fsSL https://raw.githubusercontent.com/nayane95/Vyt/main/install.sh | VYT_DEST=~/Apps sh
 ```
 
-The script is short and readable; please [read it](install.sh) before you run it.
-
-### Updating
+### Updating (v0.2.0 onward)
 
 Vyt looks for a new release on GitHub at launch and once a day, and shows an **Update** button when there is
 one. It then installs it with the same script and opens again. **Vyt → Check for Updates…** looks right away;
@@ -74,12 +87,8 @@ one. It then installs it with the same script and opens again. **Vyt → Check f
 
 1. Download `Vyt-<version>.dmg` from the [latest release](https://github.com/nayane95/Vyt/releases/latest).
 2. Open it and drag **Vyt** into **Applications**.
-3. Vyt is not notarized by Apple, so macOS blocks the first launch of a copy downloaded in a browser.
-   Clear that flag once:
-
-   ```sh
-   xattr -dr com.apple.quarantine /Applications/Vyt.app
-   ```
+3. Vyt is not notarized by Apple. If macOS blocks the download, review the warning and
+   consider [building from source](#build-from-source).
 
 ### Build from source
 
@@ -116,7 +125,7 @@ If you signed in, also delete the `local.vyt` item in **Keychain Access**.
 - Vyt has no servers of its own, no analytics and no tracking.
 - Signing in is optional. It happens on Google's own sign-in page, inside the app. The resulting session
   is kept only in your Mac's Keychain and is sent only to the service it came from. Sign Out deletes it.
-- Vyt asks GitHub once a day whether there's a new version. You can turn this off in **Settings → General**.
+- From v0.2.0, Vyt asks GitHub once a day whether there's a new version. You can turn this off in **Settings → General**.
 - As you type a search, Vyt asks Google's public suggestion service for completions. You can turn this
   off in **Settings → Search**.
 - Saved videos, settings and how far you watched each video stay on your Mac. Clear the last in
@@ -126,11 +135,7 @@ If you signed in, also delete the `local.vyt` item in **Keychain Access**.
 
 Pushing a version tag runs [the release workflow](.github/workflows/release.yml). It tests, builds a
 universal app, and publishes `Vyt.zip`, its checksum and a `.dmg` as a GitHub Release, which the install
-script then picks up. The release page's text comes from [RELEASE.md](RELEASE.md), so update it first:
-
-```sh
-git tag v0.1.0 && git push origin v0.1.0
-```
+script then picks up. The release page's text comes from [RELEASE.md](RELEASE.md), so update it before tagging a release.
 
 If a run fails after the tag is pushed, fix the cause, push the fix to `main`, then release the same tag
 again from **Actions → Release → Run workflow**.
@@ -152,7 +157,7 @@ may conflict with the service's Terms of Service. **You are responsible for maki
 complies with every agreement and law that applies to you,** including the service's Terms of Service and
 the laws of your country. If you are not sure, do not use it.
 
-**Content and copyright.** Vyt hosts, stores and distributes no content. Everything it shows comes from
+**Content and copyright.** Vyt runs no content hosting service. Everything it shows comes from
 the service at your request and belongs to its creators. The offline feature is for your personal viewing
 of content you have the right to save. Do not use Vyt to copy, redistribute, publish or otherwise infringe
 anyone's copyright or other rights.
