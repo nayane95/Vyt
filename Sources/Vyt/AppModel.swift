@@ -8,6 +8,7 @@ import Client
 final class AppModel {
     let client = Client()
     let downloads = Downloads()
+    let updater = Updater()
     let shortcuts = ShortcutStore()
     let watchProgress = WatchProgress()
 
@@ -109,6 +110,7 @@ final class AppModel {
 
     init() {
         Pref.register()
+        Task { await updater.checkDaily() }
         if let cookies = Keychain.session {
             Task { await useSession(cookies) }
         }

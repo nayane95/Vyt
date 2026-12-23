@@ -52,12 +52,13 @@ main() {
     [ "$(sw_vers -productVersion | cut -d. -f1)" -ge "${need%%.*}" ] || fail "this version of Vyt needs macOS ${need%%.*} or later."
 
     # Quit only the copy being replaced: anchored, so nothing that merely mentions its path matches.
+    # -a: when Vyt updates itself it's this script's parent, and pgrep leaves its ancestors out otherwise.
     running="^$app/Contents/MacOS/Vyt\$"
-    if pgrep -f "$running" >/dev/null; then
+    if pgrep -af "$running" >/dev/null; then
         echo "Quitting Vyt…"
-        pkill -f "$running" || true
+        pkill -af "$running" || true
         i=0
-        while pgrep -f "$running" >/dev/null && [ "$i" -lt 50 ]; do
+        while pgrep -af "$running" >/dev/null && [ "$i" -lt 50 ]; do
             sleep 0.2
             i=$((i + 1))
         done

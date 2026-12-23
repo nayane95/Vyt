@@ -19,6 +19,8 @@ private struct GeneralSettings: View {
     @AppStorage(Pref.heroBanners) private var heroBanners = true
     @AppStorage(Pref.hoverAnimation) private var hoverAnimation = true
     @AppStorage(Pref.liquidGlass) private var liquidGlass = true
+    @AppStorage(Pref.checkForUpdates) private var checkForUpdates = true
+    @Environment(AppModel.self) private var model
     @AppStorage(Pref.sidebarExplore) private var explore = true
     @AppStorage(Pref.sidebarLibrary) private var library = true
     @AppStorage(Pref.sidebarSubscriptions) private var subscriptions = true
@@ -45,6 +47,11 @@ private struct GeneralSettings: View {
                 Toggle("Subscriptions", isOn: $subscriptions)
                 Stepper("Show \(subscriptionCount) channels before “Show More”", value: $subscriptionCount, in: 3...30)
                     .disabled(!subscriptions)
+            }
+            Section("Updates") {
+                Toggle("Check for updates automatically", isOn: $checkForUpdates)
+                Button("Check Now") { Task { await model.updater.checkNow() } }
+                    .disabled(model.updater.installing)
             }
         }
         .formStyle(.grouped)

@@ -64,6 +64,12 @@ curl -fsSL https://raw.githubusercontent.com/nayane95/Vyt/main/install.sh | VYT_
 
 The script is short and readable; please [read it](install.sh) before you run it.
 
+### Updating
+
+Vyt looks for a new release on GitHub at launch and once a day, and shows an **Update** button when there is
+one. It then installs it with the same script and opens again. **Vyt → Check for Updates…** looks right away;
+**Settings → General** turns the automatic check off.
+
 ### Download by hand
 
 1. Download `Vyt-<version>.dmg` from the [latest release](https://github.com/nayane95/Vyt/releases/latest).
@@ -110,6 +116,7 @@ If you signed in, also delete the `local.vyt` item in **Keychain Access**.
 - Vyt has no servers of its own, no analytics and no tracking.
 - Signing in is optional. It happens on Google's own sign-in page, inside the app. The resulting session
   is kept only in your Mac's Keychain and is sent only to the service it came from. Sign Out deletes it.
+- Vyt asks GitHub once a day whether there's a new version. You can turn this off in **Settings → General**.
 - As you type a search, Vyt asks Google's public suggestion service for completions. You can turn this
   off in **Settings → Search**.
 - Saved videos, settings and how far you watched each video stay on your Mac. Clear the last in
