@@ -28,6 +28,8 @@ author.
 
 - **Watching:** quality picker (Auto up to 4K), playback speed from 0.25× to 2×, Picture in Picture,
   AirPlay, full screen, a floating mini player, and autoplay with an Up Next countdown.
+- **Player keys:** Space or K to play and pause, ← → or J L to skip 10 seconds, ↑ ↓ for volume, M to mute,
+  F for full screen, I for the mini player, < > for speed, and 0–9 to jump through the video.
 - **Finding:** a ⌘K palette with live suggestions, recent searches and video previews. Topic shelves can be
   browsed without signing in.
 - **Signed in (optional):** home feed, subscriptions, history, Watch Later, liked videos, playlists,

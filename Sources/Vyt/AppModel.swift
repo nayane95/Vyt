@@ -99,6 +99,8 @@ final class AppModel {
     @ObservationIgnored var pictureInPictureDelegate: AnyObject?
     /// The video fills the whole window (and the window the screen).
     var videoFullScreen = false
+    /// Counts player keys pressed, so the controls show what each one did.
+    var playerKeyPresses = 0
 
     init() {
         Pref.register()
