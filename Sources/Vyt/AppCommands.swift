@@ -6,6 +6,10 @@ struct AppCommands: Commands {
     let model: AppModel
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Check for Updates…") { Task { await model.updater.checkNow() } }
+                .disabled(model.updater.installing)
+        }
         // The sidebar is the app's own card, not a split view's column: its own Show/Hide item, at ⌃⌘S as usual.
         CommandGroup(replacing: .sidebar) {
             Button(model.showsSidebar ? "Hide Sidebar" : "Show Sidebar") { model.toggleSidebar() }

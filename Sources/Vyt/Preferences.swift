@@ -9,6 +9,7 @@ enum Pref {
     static let heroBanners = "heroBanners"
     static let hoverAnimation = "hoverAnimation"
     static let liquidGlass = "liquidGlass"
+    static let checkForUpdates = "checkForUpdates"
     // Sidebar
     static let sidebarExplore = "sidebarExplore"
     static let sidebarLibrary = "sidebarLibrary"
@@ -37,6 +38,7 @@ enum Pref {
         heroBanners: true,
         hoverAnimation: true,
         liquidGlass: true,
+        checkForUpdates: true,
         sidebarExplore: true,
         sidebarLibrary: true,
         sidebarSubscriptions: true,

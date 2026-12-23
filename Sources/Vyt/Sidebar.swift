@@ -366,6 +366,13 @@ struct TopBar: View {
                 .disabled(model.path.isEmpty)
                 .help("Back")
             Spacer(minLength: 10)
+            if model.updater.installing {
+                ProgressView().controlSize(.small).help("Updating Vyt").accessibilityLabel("Updating Vyt")
+            } else if let release = model.updater.available {
+                Button("Update") { model.updater.offer() }
+                    .buttonStyle(PillButtonStyle(kind: .filled))
+                    .help("Vyt \(release.version) is available")
+            }
             SettingsLink { Label("Settings", systemImage: "gearshape") }
                 .buttonStyle(GlassCircleButtonStyle())
                 .help("Settings")

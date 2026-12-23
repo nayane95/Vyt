@@ -8,6 +8,7 @@ import Client
 final class AppModel {
     let client = Client()
     let downloads = Downloads()
+    let updater = Updater()
     let shortcuts = ShortcutStore()
 
     // MARK: Navigation (here, so menu commands and shortcuts can drive it)
@@ -102,6 +103,7 @@ final class AppModel {
 
     init() {
         Pref.register()
+        Task { await updater.checkDaily() }
         if let cookies = Keychain.session {
             Task { await useSession(cookies) }
         }
