@@ -1,0 +1,305 @@
+---
+import "../style.css";
+const repo = "https://github.com/nayane95/Vyt";
+const release = repo + "/releases/latest";
+const url = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const media = import.meta.env.BASE_URL + "media/";
+const title = "Vyt – Native YouTube App for Mac | Picture in Picture & AirPlay";
+const description =
+  "Watch YouTube on Mac with Vyt, an unofficial native macOS app. Search with ⌘K, float a mini player over your work, or watch on a bigger screen with AirPlay.";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Vyt",
+  operatingSystem: "macOS 15 or later",
+  applicationCategory: "MultimediaApplication",
+  url,
+  description,
+  downloadUrl: release,
+  screenshot: url + "media/home.webp",
+  image: url + "media/social.jpg",
+  sameAs: repo,
+};
+const shortcuts = [
+  ["Search", "⌘", "K"],
+  ["Play or pause", "Space"],
+  ["Skip 10 seconds", "←", "→"],
+  ["Mini player", "I"],
+  ["Full screen", "F"],
+];
+const faq = [
+  [
+    "Is Vyt an official YouTube app for Mac?",
+    "No. Vyt is an independent SwiftUI research project. It uses unofficial interfaces that may change or stop working. It has no affiliation with YouTube or Google.",
+  ],
+  [
+    "Can I watch without signing in?",
+    "Yes. Search, browse topics and watch videos without an account. Signing in adds subscriptions, playlists, history and Watch Later. Using an unofficial client may put your account at risk.",
+  ],
+  [
+    "How is Vyt different from adding YouTube to the Dock?",
+    "A Safari web app opens the YouTube website in its own window. Vyt uses a native SwiftUI sidebar, a keyboard search palette and an AVPlayer video player. Some features of the website may be unavailable.",
+  ],
+  [
+    "Will Vyt run on my MacBook?",
+    "Vyt requires macOS 15 Sequoia or later on an Intel or Apple silicon Mac. Liquid Glass is available on macOS 26 and later. Earlier systems use frosted materials.",
+  ],
+  [
+    "Where does Vyt keep my data?",
+    "Playback progress stays on your Mac. If you sign in, Vyt stores the session in Keychain. Search suggestions send what you type to Google. You can turn suggestions off in Settings → Search.",
+  ],
+  [
+    "How do I update Vyt?",
+    "In version 0.2.0 and later, choose Vyt → Check for Updates. If you use 0.1.0, install the latest GitHub release once to get the built-in updater.",
+  ],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href={media + "icon.png"} />
+    <link rel="sitemap" href={url + "sitemap.xml"} type="application/xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={url + "media/social.jpg"} />
+    <meta
+      property="og:image:alt"
+      content="Vyt for macOS with a mountain film featured on Home"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema)}
+    ></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M6 18 18 6M6 6h12v12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M16.8 1c.2 1.4-.5 2.9-1.3 3.8-.9 1-2.3 1.7-3.6 1.6-.2-1.5.5-2.8 1.4-3.8A5.7 5.7 0 0 1 16.8 1ZM21 17.1c-.4 1.2-1 2.4-1.9 3.6-1 1.4-1.9 2.4-3.4 2.4-1.3 0-1.8-.8-3.6-.8-1.7 0-2.3.8-3.6.8S6 21.8 5 20.5C2.4 16.7 1.6 11.1 4.4 8.3 5.5 7.2 6.8 6.7 8.3 6.7c1.5 0 2.8 1 3.8 1 1 0 2.7-1.2 4.5-1.1 1.8.1 3.2.8 4.2 2.1-3.7 2.3-3.4 6.8.2 8.4Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href={url}>
+        <img src={media + "icon.png"} alt="" width="48" height="48" />
+        Vyt
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="git" href={repo}>
+        GitHub{" "}
+        <svg aria-hidden="true">
+          <use href="#arrow" />
+        </svg>
+      </a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="sky" aria-hidden="true">
+          <svg viewBox="0 0 1440 720" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="silk" x2="1" y2=".4">
+                <stop stop-color="#0286ed" />
+                <stop offset=".4" stop-color="#90fbff" />
+                <stop offset=".7" stop-color="#21cbbf" />
+                <stop offset="1" stop-color="#3377ff" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#silk)"
+              opacity=".38"
+              d="M-80 86C350 650 1030 665 1520 82V720H-80Z"
+            />
+            <path
+              fill="url(#silk)"
+              opacity=".6"
+              d="M-80 232Q300 695 896 386T1550 200V720H-80Z"
+            />
+            {Array.from({ length: 34 }, (_, i) => (
+              <path
+                stroke="white"
+                stroke-opacity=".38"
+                stroke-width="1"
+                fill="none"
+                d={`M-20 ${158 + i * 7} C300 ${560 + i * 6} 970 ${660 - i * 7} 1480 ${90 + i * 9}`}
+              />
+            ))}
+          </svg>
+        </div>
+        <a class="version" href={repo + "/releases/tag/v0.2.0"}>
+          Vyt 0.2.0 <span>Release notes</span> ›
+        </a>
+        <h1>
+          YouTube app for <em>Mac</em>
+        </h1>
+        <p>
+          Watch in a native macOS window, float a video over your work,
+          <br /> or send it to your TV with AirPlay.
+        </p>
+        <a class="cta" href={release}>
+          <svg aria-hidden="true">
+            <use href="#apple" />
+          </svg>
+          Download for Mac
+        </a>
+        <small>
+          macOS 15+ · Unofficial client · <a href="#install">Install notes</a>
+        </small>
+        <figure>
+          <img
+            src={media + "home.webp"}
+            width="1260"
+            height="857"
+            fetchpriority="high"
+            alt="Vyt on Mac showing a featured mountain film, video categories and library sidebar"
+          />
+          <figcaption>
+            Vyt Home with sample videos and generated artwork
+          </figcaption>
+        </figure>
+      </section>
+      <section class="wrap" id="features">
+        <h2>Keep watching while you work.</h2>
+        <div class="grid">
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="3" y="7" width="34" height="26" rx="5" />
+              <rect
+                x="19"
+                y="18"
+                width="14"
+                height="11"
+                rx="2"
+                fill="currentColor"
+              />
+            </svg>
+            <h3>Picture in Picture</h3>
+            <p>
+              Keep a tutorial in view as you switch apps. For a floating window
+              with playback controls, press <kbd>I</kbd> for the mini player.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M10 29H6q-3 0-3-3V9q0-3 3-3h28q3 0 3 3v17q0 3-3 3h-4" />
+              <path d="M20 22 10 34h20Z" fill="currentColor" />
+            </svg>
+            <h3>AirPlay</h3>
+            <p>
+              Send a video to a compatible TV or receiver. Use your Mac to
+              pause, skip ahead or choose what to watch next.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 16a14 14 0 1 1 1 12M5 6v11h11" />
+              <path d="M17 14v12l9-6Z" fill="currentColor" />
+            </svg>
+            <h3>Resume playback</h3>
+            <p>
+              Pick up where you left off. A progress bar under each thumbnail
+              shows how much you’ve watched on this Mac.
+            </p>
+          </article>
+        </div>
+        <div id="shortcuts" class="split">
+          <div>
+            <h2>Find a video with ⌘K.</h2>
+            <p>
+              Search YouTube from anywhere in Vyt. Preview results as you type
+              and control playback from your keyboard.
+            </p>
+            <dl>
+              {shortcuts.map(([action, ...keys]) => (
+                <div>
+                  <dt>{action}</dt>
+                  <dd>
+                    {keys.map((key) => (
+                      <kbd>{key}</kbd>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <img
+            loading="lazy"
+            width="1260"
+            height="857"
+            src={media + "search.webp"}
+            alt="Vyt’s Command-K palette with sample search suggestions for alpine"
+          />
+        </div>
+      </section>
+      <section id="install" class="wrap">
+        <h2>How to install Vyt on Mac</h2>
+        <p>
+          Vyt is an independent project and isn’t notarized by Apple. Review the{" "}
+          <a href={repo + "#legal"}>usage and account risks</a> before
+          installing.
+        </p>
+        <ol>
+          <li>
+            Open the <a href={release}>latest GitHub release</a> and download
+            the <strong>.dmg</strong> file under Assets.
+          </li>
+          <li>Open the disk image and drag Vyt into Applications.</li>
+          <li>
+            Launch Vyt and press ⌘K to search. You can start without signing in.
+          </li>
+        </ol>
+        <p>
+          If macOS blocks the app, review the warning. Developers can also{" "}
+          <a href={repo + "#build-from-source"}>build from source</a>.
+        </p>
+      </section>
+      <section id="faq" class="wrap">
+        <h2>Frequently asked questions</h2>
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href={url}>
+        <img src={media + "icon.png"} width="40" height="40" alt="" />
+        Vyt
+      </a>
+      <a href={repo + "#privacy"}>Privacy</a>
+      <a href={repo + "#legal"}>Legal</a>
+      <a href={repo + "/issues"}>Support</a>
+      <small>
+        Vyt is independent and has no affiliation with YouTube or Google.
+      </small>
+    </footer>
+  </body>
+</html>

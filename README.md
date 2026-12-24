@@ -5,6 +5,7 @@
 <h1 align="center">Vyt — Native YouTube client for macOS</h1>
 
 <p align="center">
+  <a href="https://nayane95.github.io/Vyt/">Website</a> ·
   <a href="https://github.com/nayane95/Vyt/releases/latest">Download for Mac</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#build-from-source">Build from source</a> ·

@@ -1,0 +1,390 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: #0b192b;
+  --muted: #46566a;
+  --blue: #075eba;
+  --line: #dfe7ef;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+dd {
+  margin: 0;
+}
+body {
+  background: linear-gradient(#f3f9ff, white 620px) no-repeat;
+}
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration: underline;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a,
+summary {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid #127dd4;
+  outline-offset: 5px;
+}
+header,
+footer,
+.brand,
+.git,
+nav,
+.cta,
+.version {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.wrap {
+  width: min(1100px, 89%);
+  margin: auto;
+}
+header {
+  height: 90px;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+header a,
+.cta,
+.version,
+footer a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 550;
+  font-size: 15px;
+}
+.brand {
+  gap: 7px;
+  font-size: 27px;
+  font-weight: 730;
+  letter-spacing: -1px;
+}
+nav {
+  gap: 36px;
+}
+.git {
+  gap: 6px;
+  border: 1px solid #cad7e2;
+  border-radius: 30px;
+  padding: 8px 16px;
+  background: #ffffff85;
+}
+.git svg {
+  width: 16px;
+  height: 16px;
+}
+.hero {
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(35px, 5vw, 80px) 0 0;
+}
+.sky {
+  position: absolute;
+  inset: -90px 0 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 49%, #9df3eb, transparent),
+    radial-gradient(ellipse 65% 42% at 4% 52%, #a7cbff, transparent);
+  mask-image: linear-gradient(black 50%, transparent 94%);
+}
+.sky svg {
+  position: absolute;
+  top: 13%;
+  left: 0;
+  width: 100%;
+  height: 72%;
+}
+.version,
+.cta {
+  width: fit-content;
+  margin: auto;
+  border-radius: 60px;
+}
+.version {
+  font-size: 13px;
+  padding: 5px 13px;
+  gap: 9px;
+  border: 1px solid #c5def3;
+  color: #085999;
+  background: #eef8ff;
+}
+.version span {
+  padding-left: 10px;
+  border-left: 1px solid #bed8ec;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 6.55vw, 100px);
+  letter-spacing: -0.038em;
+  word-spacing: 0.035em;
+  margin: 22px auto 17px;
+  font-weight: 720;
+}
+em {
+  font-style: normal;
+  background: linear-gradient(105deg, #1569dc, #008486);
+  color: transparent;
+  background-clip: text;
+  padding-right: 0.045em;
+}
+p {
+  color: var(--muted);
+  font-size: 17px;
+}
+.hero p {
+  font-size: clamp(18px, 1.65vw, 23px);
+  line-height: 1.44;
+  letter-spacing: -0.012em;
+  padding: 0 6%;
+}
+.cta {
+  margin: 29px auto 12px;
+  background: #0a1524;
+  color: white;
+  box-shadow: 0 6px 16px #0b355329;
+  padding: 15px 27px;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.cta:hover {
+  background: #193551;
+  text-decoration: none;
+}
+.cta svg {
+  width: 22px;
+  height: 22px;
+}
+small,
+figcaption {
+  color: #445569;
+  font-size: 13px;
+}
+small a {
+  color: inherit;
+}
+figure {
+  margin: 44px auto 0;
+  width: min(970px, 88%);
+}
+figure img,
+.split img {
+  border-radius: 2% / 3%;
+  box-shadow:
+    0 32px 62px -18px #12385852,
+    0 5px 14px #1a406222;
+}
+figcaption {
+  margin-top: 36px;
+}
+.wrap {
+  margin-top: clamp(78px, 10vw, 142px);
+  scroll-margin-top: 40px;
+}
+h2 {
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing: -0.035em;
+  margin-bottom: 26px;
+}
+#features > h2 {
+  text-align: center;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 42px;
+  margin: 54px 0 105px;
+}
+article svg {
+  width: 40px;
+  height: 40px;
+  stroke: currentColor;
+  color: #0667bb;
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+h3 {
+  font-size: 25px;
+  letter-spacing: -0.035em;
+  margin: 14px 0;
+}
+.split {
+  display: grid;
+  grid-template-columns: 38% 56%;
+  align-items: center;
+  justify-content: space-between;
+  scroll-margin-top: 50px;
+}
+dl {
+  margin: 24px 0 0;
+}
+dl div {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+}
+kbd {
+  font: inherit;
+  font-size: 14px;
+  background: #f4f7fa;
+  border: 1px solid #d9e1eb;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 7px;
+  margin-left: 4px;
+}
+#install,
+#faq {
+  max-width: 800px;
+}
+#install {
+  padding: clamp(24px, 5vw, 55px);
+  background: linear-gradient(120deg, #edf5ff, #effbfb);
+  border-radius: 28px;
+}
+ol {
+  padding-left: 22px;
+  margin: 26px 0;
+}
+li {
+  padding: 5px;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  padding: 21px 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 19px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  font-weight: 400;
+  font-size: 24px;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  padding: 0 28px 24px 0;
+}
+footer {
+  flex-wrap: wrap;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 35px 0 55px;
+}
+footer .brand {
+  margin-right: auto;
+}
+footer small {
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .grid {
+    margin: 36px 0 74px;
+  }
+  #features > h2 {
+    text-align: left;
+  }
+  nav {
+    gap: 16px;
+  }
+  .sky svg {
+    top: 31%;
+    height: 54%;
+  }
+}
+@media (max-width: 630px) {
+  header {
+    height: 72px;
+  }
+  nav {
+    display: none;
+  }
+  .hero {
+    padding-top: 31px;
+  }
+  h1 {
+    font-size: clamp(44px, 11.8vw, 65px);
+    max-width: 8em;
+    margin: 21px auto 15px;
+  }
+  .hero p br {
+    display: none;
+  }
+  .hero p {
+    max-width: 410px;
+  }
+  figure {
+    width: 94%;
+    margin-top: 32px;
+  }
+  figcaption {
+    font-size: 11px;
+    margin-top: 23px;
+  }
+  .sky svg {
+    top: 40%;
+    height: 47%;
+  }
+  .cta {
+    margin-top: 23px;
+  }
+  footer {
+    gap: 12px;
+  }
+  footer a {
+    font-size: 13px;
+  }
+  summary {
+    font-size: 17px;
+  }
+}
